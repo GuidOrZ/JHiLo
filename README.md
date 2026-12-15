@@ -10,7 +10,7 @@ Requires **Rust** and **Cargo**
 
 ```sh
 git clone https://github.com/GuidOrZ/JHiLo
-cd jhilo
+cd JHiLo
 cargo install --path .
 ```
 
