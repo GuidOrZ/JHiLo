@@ -1,6 +1,8 @@
 # JHiLo
 Japanese-High-Low is a simple, configurable CLI tool that displays japanese words alongside their furigana (readings) and binary pitch-accent patterns, with various customization options.
 
+![image](./images/demo.png)
+
 ## Work In Progress (WIP).
 Jhilo is still under development.
 
