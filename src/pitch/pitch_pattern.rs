@@ -72,7 +72,7 @@ impl PitchPattern {
         let mut previus_pitch = None;
 
         for piece in &self.morae {
-            let (sp, bl) = if piece.kana.chars().count() > 1 {("────", "    ")} else { (FLAT, BLANK)};
+            let (flat, blank) = if piece.kana.chars().count() > 1 {(DOUBLE_FLAT, DOUBLE_BLANK)} else { (FLAT, BLANK)};
 
             match (previus_pitch, piece.pitch) {
                 (Some(Pitch::Low), Pitch::High) => {
@@ -82,8 +82,8 @@ impl PitchPattern {
                     diagram[1].push_str(LEFT_UP);
                     diagram[0].push_str(LEAD_BLANK);
 
-                    diagram[2].push_str(sp);
-                    diagram[1].push_str(bl);
+                    diagram[2].push_str(flat);
+                    diagram[1].push_str(blank);
                     diagram[0].push_str(&piece.kana);
                 }
                 (Some(Pitch::High), Pitch::Low) => {
@@ -93,32 +93,32 @@ impl PitchPattern {
                     diagram[1].push_str(RIGHT_UP);
                     diagram[0].push_str(LEAD_BLANK);
 
-                    diagram[2].push_str(bl);
-                    diagram[1].push_str(sp);
+                    diagram[2].push_str(blank);
+                    diagram[1].push_str(flat);
                     diagram[0].push_str(&piece.kana);
                 }
                 (None, Pitch::Low) => {
                     previus_pitch = Some(Pitch::Low);
 
-                    diagram[2].push_str(bl);
-                    diagram[1].push_str(sp);
+                    diagram[2].push_str(blank);
+                    diagram[1].push_str(flat);
                     diagram[0].push_str(&piece.kana);
                 }
                 (None, Pitch::High) => {
                     previus_pitch = Some(Pitch::High);
 
-                    diagram[2].push_str(sp);
-                    diagram[1].push_str(bl);
+                    diagram[2].push_str(flat);
+                    diagram[1].push_str(blank);
                     diagram[0].push_str(&piece.kana);
                 }
                 (Some(Pitch::Low), Pitch::Low) => {
                     previus_pitch = Some(Pitch::Low);
 
                     diagram[2].push_str(LEAD_BLANK);
-                    diagram[2].push_str(bl);
+                    diagram[2].push_str(blank);
 
                     diagram[1].push_str(LEAD_LINE);
-                    diagram[1].push_str(sp);
+                    diagram[1].push_str(flat);
 
                     diagram[0].push_str(LEAD_BLANK);
                     diagram[0].push_str(&piece.kana);
@@ -127,10 +127,10 @@ impl PitchPattern {
                     previus_pitch = Some(Pitch::High);
 
                     diagram[2].push_str(LEAD_LINE);
-                    diagram[2].push_str(sp);
+                    diagram[2].push_str(flat);
 
                     diagram[1].push_str(LEAD_BLANK);
-                    diagram[1].push_str(bl);
+                    diagram[1].push_str(blank);
 
                     diagram[0].push_str(LEAD_BLANK);
                     diagram[0].push_str(&piece.kana);

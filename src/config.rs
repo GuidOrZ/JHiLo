@@ -56,7 +56,11 @@ pub enum Element {
 pub struct Config {
     pub dictionary: DictionaryConfig,
     pub display: DisplayConfig,
-    pub graph: GraphConfig
+    pub graph: GraphConfig,
+    pub headword: HeadwordConfig,
+    pub reading: ReadingConfig,
+    pub pattern: PatternConfig,
+    pub line: LineConfig
 }
 
 #[derive(Debug, Deserialize)]
@@ -75,6 +79,7 @@ pub struct DictionaryConfig {
 #[derive(Debug, Deserialize)]
 #[serde(default)]
 pub struct GraphConfig {
+    pub bold : [bool; 2],
     #[serde(deserialize_with = "deserialize_color")]
     pub to_low: console::Color,
     #[serde(deserialize_with = "deserialize_color")]
@@ -82,7 +87,43 @@ pub struct GraphConfig {
     #[serde(deserialize_with = "deserialize_color")]
     pub low: console::Color,
     #[serde(deserialize_with = "deserialize_color")]
-    pub high: console::Color
+    pub high: console::Color,
+    #[serde(deserialize_with = "deserialize_color")]
+    pub reading: console::Color
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(default)]
+pub struct HeadwordConfig {
+    pub bold: bool,
+    #[serde(deserialize_with = "deserialize_color")]
+    pub color: console::Color
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(default)]
+pub struct ReadingConfig {
+    pub bold: bool,
+    #[serde(deserialize_with = "deserialize_color")]
+    pub color: console::Color
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(default)]
+pub struct PatternConfig {
+    pub bold: bool,
+    #[serde(deserialize_with = "deserialize_color")]
+    pub high_color: console::Color,
+    #[serde(deserialize_with = "deserialize_color")]
+    pub low_color: console::Color
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(default)]
+pub struct LineConfig {
+    pub bold: bool,
+    #[serde(deserialize_with = "deserialize_color")]
+    pub color: console::Color
 }
 
 fn deserialize_color<'de, D>(
@@ -122,7 +163,11 @@ impl Default for Config {
         Self {
             dictionary: DictionaryConfig::default(),
             display: DisplayConfig::default(),
-            graph: GraphConfig::default()
+            graph: GraphConfig::default(),
+            headword: HeadwordConfig::default(),
+            reading: ReadingConfig::default(),
+            pattern: PatternConfig::default(),
+            line: LineConfig::default()
         }
     }
 }
@@ -147,7 +192,31 @@ impl Default for DictionaryConfig {
 
 impl Default for GraphConfig {
     fn default() -> Self {
-        Self { to_low: Color::Magenta, to_high: Color::Yellow, low: Color::Blue, high: Color::Red }
+        Self { bold: [false, false], to_low: Color::Magenta, to_high: Color::Yellow, low: Color::Blue, high: Color::Red, reading: Color::White }
+    }
+}
+
+impl Default for HeadwordConfig {
+    fn default() -> Self {
+        Self { bold: true, color: Color::White }
+    }
+}
+
+impl Default for ReadingConfig {
+    fn default() -> Self {
+        Self { bold: false, color: Color::White }
+    }
+}
+
+impl Default for PatternConfig {
+    fn default() -> Self {
+        Self { bold: true, high_color: Color::Red, low_color: Color::Blue }
+    }
+}
+
+impl Default for LineConfig {
+    fn default() -> Self {
+        Self { bold: false, color: Color::White}
     }
 }
 
